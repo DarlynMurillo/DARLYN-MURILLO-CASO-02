@@ -1,0 +1,32 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Persona {
+    - nombre: str
+    - documento: str
+    + __init__(nombre: str, documento: str)
+    + nombre(): str
+    + documento(): str
+}
+
+class Turno {
+    - persona: Persona
+    - numero_turno: int
+    + __init__(persona: Persona, numero_turno: int)
+    + persona(): Persona
+    + numero_turno(): int
+}
+
+class CajaAtencion {
+    - turnos_pendientes: list
+    - contador_turnos: int
+    + __init__()
+    + agregar_persona(persona: Persona): None
+    + atender_siguiente(): Turno
+    + esta_vacia(): bool
+    + proximo_turno(): Turno
+}
+
+Turno "1" --> "1" Persona : referencia
+CajaAtencion "1" *-- "*" Turno : contiene
+@enduml
